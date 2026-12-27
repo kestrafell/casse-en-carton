@@ -42,9 +42,11 @@ Le premier nombre est le nombre de parties, le second la maison (0 à 5).
 
 Tout est inventé, et c'est fait uniquement pour jouer : ce jeu n'encourage en rien le cambriolage, ni aucune activité similaire.
 
-Chacun garde son meilleur score dans son navigateur : rien n'est envoyé.
+Chacun garde son meilleur score dans son navigateur : il n'est pas envoyé.
 
-Seuls les avis envoyés depuis « À propos » quittent la page : ils passent par Web3Forms, avec le captcha hCaptcha. Si tu mets en ligne ta propre version, le formulaire y est coupé : pour recevoir tes propres avis, mets ton adresse dans `CHEZ` et ta clé dans `CLE` (dans `index.html`), et ton e-mail à la place du nôtre.
+Sur kestrafell.com seulement, le jeu compte les parties. Il demande un fichier presque vide du dossier `compte` quand une partie commence (`debut`), est réussie (`reussi`) ou ratée (`rate`), suivi du numéro de la maison, de 1 à 6. Les statistiques de l'hébergeur font le reste. Il n'y a ni cookie, ni identifiant, et rien n'est demandé si le navigateur refuse le suivi.
+
+Les avis envoyés depuis « À propos » passent par Web3Forms, avec le captcha hCaptcha. Si tu mets en ligne ta propre version, le formulaire y est coupé : pour recevoir tes propres avis, mets ton adresse dans `CHEZ` et ta clé dans `CLE` (dans `index.html`), et ton e-mail à la place du nôtre.
 
 ## Licences
 
