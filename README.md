@@ -1,5 +1,7 @@
 # Casse en carton
 
+**[Jouer maintenant](https://kestrafell.com/casse-en-carton/)**, dans le navigateur, sur téléphone, tablette ou ordinateur.
+
 Un jeu de mémoire et de cambriolage, seul ou à deux, en 2D ou en 3D.
 
 1. **Visite** une maison et retiens tout, surtout la place des pendules.
