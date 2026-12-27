@@ -20,10 +20,11 @@ Télécharge le dossier et ouvre `index.html` dans un navigateur récent. Il n'y
 | Marcher | flèches ou ZQSD | ZQSD |
 | Tourner | | souris ou flèches |
 | Se cacher | Espace | Espace |
+| Tirer un carton, le lâcher | X | X |
 | Voir la maquette | | C |
 | Pause | P | P |
 
-Au doigt, sur téléphone et tablette, on joue seul. À deux, il faut un clavier : ZQSD pour Rouge, flèches pour Menthe.
+Au doigt, sur téléphone et tablette, on joue seul. À deux, il faut un clavier : ZQSD pour Rouge, flèches pour Menthe. Pour tirer un carton : X pour Rouge, Retour arrière pour Menthe.
 
 ## Le code
 
