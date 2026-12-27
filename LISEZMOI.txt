@@ -1,0 +1,37 @@
+CASSE EN CARTON
+Un jeu de Kestrafell. Contact : bouton « À propos » du jeu.
+Code source : https://github.com/kestrafell/casse-en-carton
+
+Le jeu tient dans index.html (tout le code, sans étape de fabrication),
+three.min.js (affichage 3D) et le dossier polices.
+Pour y jouer chez soi, ouvrir index.html dans un navigateur.
+
+LICENCES
+Copyright (C) 2026 Kestrafell
+
+Code : GNU General Public License, version 3 ou toute version ultérieure
+(GPL-3.0-or-later). Texte complet dans LICENSE.txt. Sans aucune garantie.
+
+Dessins, sons et textes du jeu : Creative Commons Attribution - Partage dans
+les mêmes conditions 4.0 (CC BY-SA 4.0). Texte dans LICENSE-dessins-sons.txt.
+Ils sont fabriqués par le code ; ce code est sous GPL comme le reste.
+
+Permission supplémentaire (GPL version 3, article 7) : vous pouvez diffuser
+ce programme, modifié ou non, par une boutique d'applications dont les
+conditions limitent l'usage des copies reçues par elle, à condition que le
+code source correspondant soit aussi offert au public, sous la GPL, par un
+autre moyen sans ces limites.
+
+Additional permission under GNU GPL version 3 section 7: you may convey this
+program, modified or not, through an app store whose terms restrict the use of
+copies obtained from it, provided the corresponding source is also offered to
+the public under the GPL by another means free of those restrictions.
+
+Exclus de ces licences : le nom et le logo Kestrafell. Une version modifiée
+doit les retirer et ne pas se présenter comme venant de Kestrafell.
+
+COMPOSANTS D'AUTRES AUTEURS
+three.js, version r128 : licence MIT, (c) Three.js Authors. Texte dans
+LICENSE-three.txt.
+Polices Saira Stencil One et Atkinson Hyperlegible : SIL Open Font License
+1.1. Textes dans le dossier polices.

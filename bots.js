@@ -1,0 +1,19 @@
+// Bots à mémoire imparfaite : mesure l'équilibre, pas l'amusement.
+const fs=require('fs');const src=fs.readFileSync(__dirname+'/index.html','utf8').match(/\/\*CORE\*\/([\s\S]*?)\/\*END\*\//)[1];
+const C=new Function((process.argv[4]?src.replace(/NG=[\d.]+/,'NG='+process.argv[4]):src)+';return Core')(),{I,D}=C;let W,H;
+const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+function build(S,mode,r){S.ml=[];const f=S.h.g;if(mode==='vide')return;
+ if(mode==='triche'){for(const i of C.shuffle([...f.keys()].filter(C.inner),r))C.place(S,i,'wall',0);return}
+ const q=mode;f.forEach((k,i)=>{if(!k||!C.inner(i))return;const kq=k==='wall'?q+(1-q)*.5:q;let c=i;const u=r();if(u>kq){if(u>kq+(1-kq)*.5)return;const d=D[r()*4|0];c=I(i%W+d[0],(i/W|0)+d[1])}if(k==='loot')S.ml.push(c);else if(!S.m[c])C.place(S,c,k,0)})}
+function play(lv,n,mode,seed){const r=rng(seed),S=C.start(lv,n,r,process.argv[5]||'3d',process.argv[6]||'');({W,H}=C);C.toModel(S);build(S,mode,r);C.toHeist(S,r);const visited={};let t=0;
+ const g0=()=>S.m.map((k,i)=>S.known[i]?S.h.g[i]:S.torn[i]?'':k);
+ while(S.phase==='heist'){const inp=S.p.map((p,i)=>{const c=I(p.x|0,p.y|0);visited[c]=1;if(S.o.s==='sleep'&&S.o.st>1&&S.t>15)return[0,0];const mate=S.p.find(q=>q!==p&&q.caught),T=S.h.loots.map(l=>[Math.hypot(l%W+.5-p.x,(l/W|0)+.5-p.y),l]).sort((a,b)=>a[0]-b[0]);
+  // coût : traverser un carton supposé coûte cher mais reste possible
+  const g=g0(),cost=Array(W*H).fill(1e9),q=[[0,c]],pr={};cost[c]=0;while(q.length){let b=0;for(let j=1;j<q.length;j++)if(q[j][0]<q[b][0])b=j;const[d,u]=q.splice(b,1)[0];if(d>cost[u])continue;for(const[a,e]of D){const X=u%W+a,Y=(u/W|0)+e;if(X<0||Y<0||X>=W||Y>=H)continue;const v=I(X,Y);if(!C.inner(v)&&S.h.g[v])continue;const w=S.known[v]&&C.solid(S.h.g[v])?1e8:C.solid(g[v])?12:1;if(d+w<cost[v]){cost[v]=d+w;pr[v]=u;q.push([d+w,v])}}}
+  let goal=null;const ld=T.length?T[0][0]:99;
+  if(mate)goal=I(mate.x|0,mate.y|0);else if(!T.length)goal=I(S.h.ex,H-1);else if(ld<2.2)goal=T[0][1];else{const ms=S.ml.filter(v=>C.inner(v)&&!visited[v]&&!C.solid(g[v])).sort((a,b)=>cost[a]-cost[b]),m=ms[i]??ms[0];if(m!==undefined)goal=m;else{let b=1e8;for(let v=0;v<W*H;v++)if(C.inner(v)&&!visited[v]&&!C.solid(g[v])&&(ld>3.4||Math.hypot(v%W+.5-p.x,(v/W|0)+.5-p.y)<4)&&cost[v]+(i?v%7*.3:0)<b){b=cost[v];goal=v}}}
+  if(goal===null||goal===c)return[r()-.5,r()-.5];let v=goal;while(pr[v]!==undefined&&pr[v]!==c)v=pr[v];let a=v%W+.5-p.x,e=(v/W|0)+.5-p.y;
+  const off=Math.abs(a)>Math.abs(e)?e:a;if(Math.abs(off)>.12)return Math.abs(a)>Math.abs(e)?[0,Math.sign(e)]:[Math.sign(a),0];return Math.abs(a)>Math.abs(e)?[Math.sign(a),0]:[0,Math.sign(e)]});C.step(S,inp,1/30);t+=1/30}
+ return{win:S.win,why:S.why,got:S.got/S.total,t,b:S.log.filter(l=>l.t==='bump').length,torn:S.log.filter(l=>l.t==='torn').length,w:S.os.reduce((n,o)=>n+o.wakes,0),top:Math.max(...S.os.map(o=>o.wakes?4:o.top||0)),sc:C.score(S),ca:S.boxes}}
+const N=+process.argv[2]||150;console.log('maison    j mémoire  parfait butin  temps  chocs cartons réveils pris  aube | ronfle silence 1œil 2yeux debout');
+for(const lv of process.argv[3]?[+process.argv[3]]:[0,1,2,3,4,5])for(const n of[1,2])for(const m of[.8,.4,'vide']){const R=Array.from({length:N},(_,s)=>play(lv,n,m,s*77+lv)),a=f=>(R.reduce((x,r)=>x+f(r),0)/N);console.log(C.LV[lv].n.padEnd(9),n,('cartes '+a(r=>r.ca).toFixed(1)),String(m).padEnd(8),(a(r=>r.win)*100).toFixed(0).padStart(6)+'%',(a(r=>r.got)*100).toFixed(0).padStart(5)+'%',a(r=>r.t).toFixed(0).padStart(5)+'s',a(r=>r.b).toFixed(1).padStart(6),a(r=>r.torn).toFixed(1).padStart(6),a(r=>r.w).toFixed(2).padStart(7),(a(r=>/Pris/.test(r.why))*100).toFixed(0).padStart(5)+'%',(a(r=>/jour/.test(r.why))*100).toFixed(0).padStart(4)+'% |',[0,1,2,3,4].map(k=>(a(r=>r.top===k)*100).toFixed(0).padStart(5)+'%').join(' '))}
