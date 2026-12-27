@@ -40,6 +40,8 @@ Le premier nombre est le nombre de parties, le second la maison (0 à 5).
 
 Chacun garde son meilleur score dans son navigateur : rien n'est envoyé.
 
+Seuls les avis envoyés depuis « À propos » quittent la page : ils passent par Web3Forms, avec le captcha hCaptcha. Si tu mets en ligne ta propre version, remplace la clé `CLE` dans `index.html` par la tienne, ou vide-la.
+
 ## Licences
 
 - Code : [GPL 3 ou ultérieure](LICENSE.txt), avec une permission supplémentaire pour les boutiques d'applications, décrite dans [LISEZMOI.txt](LISEZMOI.txt).
