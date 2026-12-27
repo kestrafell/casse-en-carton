@@ -42,7 +42,7 @@ Tout est inventé, et c'est fait uniquement pour jouer : ce jeu n'encourage en r
 
 Chacun garde son meilleur score dans son navigateur : rien n'est envoyé.
 
-Seuls les avis envoyés depuis « À propos » quittent la page : ils passent par Web3Forms, avec le captcha hCaptcha. Si tu mets en ligne ta propre version, remplace la clé `CLE` dans `index.html` par la tienne, ou vide-la.
+Seuls les avis envoyés depuis « À propos » quittent la page : ils passent par Web3Forms, avec le captcha hCaptcha. Si tu mets en ligne ta propre version, le formulaire y est coupé : pour recevoir tes propres avis, mets ton adresse dans `CHEZ` et ta clé dans `CLE` (dans `index.html`), et ton e-mail à la place du nôtre.
 
 ## Licences
 
