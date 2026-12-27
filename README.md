@@ -38,6 +38,8 @@ node bots.js 100 2
 
 Le premier nombre est le nombre de parties, le second la maison (0 à 5).
 
+Tout est inventé, et c'est fait uniquement pour jouer : ce jeu n'encourage en rien le cambriolage, ni aucune activité similaire.
+
 Chacun garde son meilleur score dans son navigateur : rien n'est envoyé.
 
 Seuls les avis envoyés depuis « À propos » quittent la page : ils passent par Web3Forms, avec le captcha hCaptcha. Si tu mets en ligne ta propre version, remplace la clé `CLE` dans `index.html` par la tienne, ou vide-la.
