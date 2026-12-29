@@ -1,0 +1,37 @@
+# Met le jeu en ligne sur GitHub Pages à chaque envoi sur main. Rien à construire : les fichiers partent tels quels.
+name: Publier
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Une publication à la fois : la suivante attend, sans couper celle en cours.
+concurrency:
+  group: pages
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Rassembler les fichiers du jeu
+        run: |
+          mkdir jeu
+          cp -r index.html three.min.js polices LICENSE*.txt LISEZMOI.txt jeu/
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: jeu
+      - id: pages
+        uses: actions/deploy-pages@v5
